@@ -1,0 +1,16 @@
+@extends('layouts.app')
+
+@section('title', $post->title)
+
+@section('content')
+<h1>{{ $post->title }}</h1>
+<p class="text-muted">{{ $post->user->name }} | {{ $post->category->name }}</p>
+<p style="white-space: pre-line">{{ $post->body }}</p>
+
+<h2 class="h4 mt-4">Comments</h2>
+@forelse ($post->comments as $comment)
+    <div class="card mb-2"><div class="card-body"><strong>{{ $comment->user->name }}</strong><br>{{ $comment->body }}</div></div>
+@empty
+    <p>No comments yet.</p>
+@endforelse
+@endsection
