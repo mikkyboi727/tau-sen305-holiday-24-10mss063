@@ -5,6 +5,7 @@
 @section('content')
 <h1>{{ $post->title }}</h1>
 <p class="text-muted">{{ $post->user->name }} | {{ $post->category->name }}</p>
+@include("posts.actions")
 <p style="white-space: pre-line">{{ $post->body }}</p>
 
 <h2 class="h4 mt-4">Comments</h2>

@@ -12,6 +12,8 @@
             <a class="navbar-brand" href="{{ route('home') }}">My Blog</a>
             <div class="d-flex gap-2">
                 @auth
+                    <a class="btn btn-outline-light btn-sm" href="/my-posts">My posts</a>
+                    <a class="btn btn-light btn-sm" href="/posts/create">New post</a>
                     <form method="POST" action="{{ route('logout') }}">@csrf<button class="btn btn-outline-light btn-sm">Log out</button></form>
                 @else
                     <a class="btn btn-outline-light btn-sm" href="{{ route('login') }}">Log in</a>
