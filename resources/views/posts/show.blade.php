@@ -13,8 +13,9 @@
 
 <h2 class="h4 mt-4">Comments</h2>
 @forelse ($post->comments as $comment)
-    <div class="card mb-2"><div class="card-body"><strong>{{ $comment->user->name }}</strong><br>{{ $comment->body }}</div></div>
+    <div class="card mb-2"><div class="card-body"><strong>{{ $comment->user->name }}</strong><br>{{ $comment->body }}@include("posts.comment-delete")</div></div>
 @empty
     <p>No comments yet.</p>
 @endforelse
+@include("posts.comment-form")
 @endsection
