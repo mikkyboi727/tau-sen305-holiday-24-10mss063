@@ -16,6 +16,9 @@
 
 @forelse ($posts as $post)
     <div class="card mb-3">
+        @if ($post->image)
+            <img src="{{ asset('storage/'.$post->image) }}" class="card-img-top" style="max-height:250px;object-fit:cover" alt="">
+        @endif
         <div class="card-body">
             <h2 class="h5"><a href="{{ route('posts.show', $post) }}">{{ $post->title }}</a></h2>
             <p class="text-muted small">{{ $post->user->name }} | {{ $post->category->name }} | {{ $post->published_at?->format('d M Y') }}</p>

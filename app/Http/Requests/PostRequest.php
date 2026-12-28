@@ -18,6 +18,7 @@ class PostRequest extends FormRequest
             'category_id' => 'required|exists:categories,id',
             'body' => 'required|string|min:10',
             'status' => 'required|in:draft,published',
+            'image' => 'nullable|image|max:2048',
         ];
     }
 }

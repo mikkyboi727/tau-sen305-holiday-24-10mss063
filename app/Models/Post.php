@@ -12,7 +12,7 @@ class Post extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['category_id', 'title', 'slug', 'body', 'status', 'published_at'];
+    protected $fillable = ['category_id', 'title', 'slug', 'body', 'status', 'published_at', 'image'];
 
     protected function casts(): array
     {

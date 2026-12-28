@@ -24,6 +24,9 @@ class MyPostController extends Controller
     public function store(PostRequest $request)
     {
         $data = $request->validated();
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('posts', 'public');
+        }
         $data['slug'] = Str::slug($data['title']).'-'.Str::lower(Str::random(6));
         $data['published_at'] = $data['status'] === 'published' ? now() : null;
 
@@ -44,6 +47,9 @@ class MyPostController extends Controller
         Gate::authorize('update', $post);
 
         $data = $request->validated();
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('posts', 'public');
+        }
         $data['published_at'] = $data['status'] === 'published' ? ($post->published_at ?? now()) : null;
         $post->update($data);
 

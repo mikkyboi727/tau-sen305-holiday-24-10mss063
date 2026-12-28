@@ -6,6 +6,9 @@
 <h1>{{ $post->title }}</h1>
 <p class="text-muted">{{ $post->user->name }} | {{ $post->category->name }}</p>
 @include("posts.actions")
+@if ($post->image)
+    <img src="{{ asset('storage/'.$post->image) }}" class="img-fluid rounded mb-3" alt="">
+@endif
 <p style="white-space: pre-line">{{ $post->body }}</p>
 
 <h2 class="h4 mt-4">Comments</h2>
