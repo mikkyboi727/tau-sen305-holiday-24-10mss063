@@ -2,24 +2,26 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
+use App\Models\Comment;
+use App\Models\Post;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $demo = User::factory()->create(['name' => 'Demo User', 'email' => 'test@example.com']);
+        $users = User::factory(4)->create()->push($demo);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $categories = collect(['Technology', 'Sports', 'Education', 'Lifestyle'])
+            ->map(fn ($name) => Category::create(['name' => $name, 'slug' => Str::slug($name)]));
+
+        $posts = Post::factory(20)->recycle($users)->recycle($categories)->create();
+        Post::factory(3)->draft()->recycle($users)->recycle($categories)->create();
+
+        Comment::factory(40)->recycle($users)->recycle($posts)->create();
     }
 }
