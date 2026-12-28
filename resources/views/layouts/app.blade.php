@@ -8,11 +8,24 @@
 </head>
 <body class="bg-light">
     <nav class="navbar navbar-dark bg-dark mb-4">
-        <div class="container"><a class="navbar-brand" href="{{ route('home') }}">My Blog</a></div>
+        <div class="container">
+            <a class="navbar-brand" href="{{ route('home') }}">My Blog</a>
+            <div class="d-flex gap-2">
+                @auth
+                    <form method="POST" action="{{ route('logout') }}">@csrf<button class="btn btn-outline-light btn-sm">Log out</button></form>
+                @else
+                    <a class="btn btn-outline-light btn-sm" href="{{ route('login') }}">Log in</a>
+                    <a class="btn btn-light btn-sm" href="{{ route('register') }}">Register</a>
+                @endauth
+            </div>
+        </div>
     </nav>
     <main class="container">
         @if (session('success'))
             <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
+        @if ($errors->any())
+            <div class="alert alert-danger">{{ $errors->first() }}</div>
         @endif
         @yield('content')
     </main>
